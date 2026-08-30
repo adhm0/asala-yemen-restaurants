@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">Default product image</title>
+  <desc id="desc">Warm placeholder for a menu item</desc>
+  <rect width="800" height="600" fill="#faf6f0"/>
+  <rect x="150" y="140" width="500" height="320" rx="16" fill="#f4ded0"/>
+  <path d="M400 190c-70 45-105 110-105 185 0 40 20 70 55 85l50 25 50-25c35-15 55-45 55-85 0-75-35-140-105-185z" fill="#c2531a"/>
+  <circle cx="400" cy="330" r="55" fill="#faf6f0" opacity="0.9"/>
+  <path d="M400 300l18 45 48 5-36 32 11 47-41-25-41 25 11-47-36-32 48-5z" fill="#b8872c"/>
+  <text x="400" y="545" text-anchor="middle" font-family="sans-serif" font-size="28" fill="#6b5b4b">No image yet</text>
+</svg>

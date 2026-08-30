@@ -1,0 +1,36 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --font-display: 'Playfair Display', 'Amiri', Georgia, serif;
+
+    --color-surface: #faf6f0;
+    --color-surface-raised: #fffdfa;
+    --color-surface-sunken: #f1e9dd;
+    --color-ink: #2b2118;
+    --color-ink-muted: #6b5b4b;
+    --color-ink-faint: #9c8b7a;
+    --color-accent: #c2531a;
+    --color-accent-deep: #8f3d12;
+    --color-accent-soft: #f4ded0;
+    --color-gold: #b8872c;
+    --color-gold-soft: #f3e4be;
+    --color-line: #e7dccb;
+    --color-success: #4e6b3a;
+    --color-danger: #b23a2e;
+    --color-dark-surface: #201812;
+    --color-dark-surface-text: #ede3d5;
+
+    --shadow-card: 0 1px 2px rgb(43 33 24 / 0.06), 0 4px 12px rgb(43 33 24 / 0.06);
+    --shadow-raised: 0 8px 24px rgb(43 33 24 / 0.12);
+    --shadow-soft: 0 1px 3px rgb(43 33 24 / 0.08);
+
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+}

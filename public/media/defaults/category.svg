@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">Default category image</title>
+  <desc id="desc">Warm placeholder for a menu category</desc>
+  <rect width="800" height="600" fill="#faf6f0"/>
+  <rect x="150" y="140" width="500" height="320" rx="16" fill="#f3e4be"/>
+  <circle cx="400" cy="300" r="90" fill="#b8872c" opacity="0.25"/>
+  <path d="M330 250l35 90 95 10-72 62 21 95-79-48-79 48 21-95-72-62 95-10z" fill="#b8872c"/>
+  <text x="400" y="545" text-anchor="middle" font-family="sans-serif" font-size="28" fill="#6b5b4b">No image yet</text>
+</svg>

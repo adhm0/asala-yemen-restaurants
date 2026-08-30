@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Default logo</title>
+  <desc id="desc">Warm placeholder for the restaurant logo</desc>
+  <rect width="512" height="512" rx="96" fill="#c2531a"/>
+  <path d="M256 120c-80 52-120 125-120 210 0 46 23 80 63 97l57 28 57-28c40-17 63-51 63-97 0-85-40-158-120-210z" fill="#faf6f0"/>
+  <circle cx="256" cy="300" r="75" fill="#c2531a"/>
+  <path d="M256 250l27 68 72 8-55 44 17 66-61-35-61 35 17-66-55-44 72-8z" fill="#b8872c"/>
+</svg>

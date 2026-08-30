@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Default favicon</title>
+  <desc id="desc">Warm placeholder for the browser icon</desc>
+  <rect width="128" height="128" rx="24" fill="#c2531a"/>
+  <path d="M64 26c-26 17-39 41-39 68 0 15 8 26 21 32l18 9 18-9c13-6 21-17 21-32 0-27-13-51-39-68z" fill="#faf6f0"/>
+  <circle cx="64" cy="76" r="25" fill="#c2531a"/>
+  <path d="M64 62l9 23 24 3-18 15 6 22-21-12-21 12 6-22-18-15 24-3z" fill="#b8872c"/>
+</svg>
