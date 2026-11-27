@@ -35,6 +35,11 @@ class EloquentBranchRepository implements BranchRepository
             ->first();
     }
 
+    public function defaultBranch(): ?Branch
+    {
+        return $this->mainBranch() ?? $this->activeBranches()->first();
+    }
+
     public function workingHoursFor(Branch $branch): Collection
     {
         return $branch->workingHours()->get();

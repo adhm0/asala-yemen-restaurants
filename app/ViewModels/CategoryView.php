@@ -17,6 +17,7 @@ readonly class CategoryView
         public string $name,
         public ?string $slug,
         public ?string $imagePath,
+        public ?string $description,
         public Collection $products,
     ) {}
 }

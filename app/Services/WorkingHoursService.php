@@ -39,6 +39,41 @@ class WorkingHoursService
     }
 
     /**
+     * Human-readable summary of today's working hours for each branch.
+     *
+     * @param  Collection<int, Branch>  $branches
+     * @return array<int, string> keyed by branch id
+     */
+    public function todaySummaryFor(Collection $branches, ?CarbonImmutable $at = null): array
+    {
+        return $branches->mapWithKeys(fn (Branch $branch) => [$branch->id => $this->todaySummary($branch, $at)])->all();
+    }
+
+    /**
+     * Human-readable summary of today's working hours for a single branch.
+     */
+    public function todaySummary(Branch $branch, ?CarbonImmutable $at = null): string
+    {
+        $at ??= CarbonImmutable::now();
+        $hours = $branch->relationLoaded('workingHours')
+            ? $branch->workingHours
+            : $this->branchRepository->workingHoursFor($branch);
+
+        $today = $hours
+            ->where('day_of_week', $at->dayOfWeek)
+            ->filter(fn (BranchWorkingHour $row): bool => ! $row->is_closed && $row->opening_time !== null && $row->closing_time !== null)
+            ->sortBy('shift_number');
+
+        if ($today->isEmpty()) {
+            return 'مغلق اليوم';
+        }
+
+        return $today
+            ->map(fn (BranchWorkingHour $row): string => substr($row->opening_time, 0, 5).' — '.substr($row->closing_time, 0, 5))
+            ->implode(' | ');
+    }
+
+    /**
      * Evaluate open/closed for a set of hours at a given instant.
      *
      * @param  Collection<int, BranchWorkingHour>  $hours

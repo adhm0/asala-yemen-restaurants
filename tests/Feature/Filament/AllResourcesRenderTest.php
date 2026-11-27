@@ -6,6 +6,8 @@ use App\Models\Allergen;
 use App\Models\Branch;
 use App\Models\Category;
 use App\Models\ContactMessage;
+use App\Models\HeroGalleryImage;
+use App\Models\HeroSetting;
 use App\Models\HeroSlide;
 use App\Models\LandingSection;
 use App\Models\Product;
@@ -31,6 +33,7 @@ class AllResourcesRenderTest extends TestCase
         Product::factory()->count(2)->create();
         $branch = Branch::factory()->create();
         HeroSlide::factory()->count(2)->create();
+        HeroSetting::factory()->create(['key' => 'home']);
         LandingSection::factory()->create();
         Restaurant::factory()->create();
         Allergen::factory()->count(2)->create();
@@ -41,6 +44,7 @@ class AllResourcesRenderTest extends TestCase
             '/admin/products',
             '/admin/branches',
             '/admin/hero-slides',
+            '/admin/hero-settings/hero-gallery-images',
             '/admin/landing-sections',
             '/admin/social-links',
             '/admin/allergens',
@@ -60,6 +64,18 @@ class AllResourcesRenderTest extends TestCase
         $this->actingAs($this->admin())
             ->get('/admin/restaurants/1/edit')
             ->assertSuccessful();
+    }
+
+    public function test_hero_gallery_list_create_and_edit_pages_render(): void
+    {
+        $this->actingAs($this->admin());
+
+        $hero = HeroSetting::factory()->create(['key' => 'home']);
+        $image = HeroGalleryImage::factory()->create(['hero_setting_id' => $hero->id]);
+
+        $this->get('/admin/hero-settings/hero-gallery-images')->assertSuccessful();
+        $this->get('/admin/hero-settings/hero-gallery-images/create')->assertSuccessful();
+        $this->get("/admin/hero-settings/hero-gallery-images/{$image->id}/edit")->assertSuccessful();
     }
 
     public function test_branch_create_and_edit_pages_render(): void

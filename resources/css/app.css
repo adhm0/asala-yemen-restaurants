@@ -3,34 +3,140 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
+@plugin '@tailwindcss/typography';
+
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Tajawal', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Amiri', 'Playfair Display', Georgia, serif;
 
-    --font-display: 'Playfair Display', 'Amiri', Georgia, serif;
-
-    --color-surface: #faf6f0;
-    --color-surface-raised: #fffdfa;
-    --color-surface-sunken: #f1e9dd;
-    --color-ink: #2b2118;
-    --color-ink-muted: #6b5b4b;
-    --color-ink-faint: #9c8b7a;
-    --color-accent: #c2531a;
-    --color-accent-deep: #8f3d12;
-    --color-accent-soft: #f4ded0;
-    --color-gold: #b8872c;
-    --color-gold-soft: #f3e4be;
-    --color-line: #e7dccb;
+    --color-surface: #faf5ee;
+    --color-surface-raised: #fffdf8;
+    --color-surface-sunken: #f2e9db;
+    --color-ink: #241b12;
+    --color-ink-muted: #6f5f4c;
+    --color-ink-faint: #a08d79;
+    --color-accent: #bc4f1e;
+    --color-accent-deep: #8c3a12;
+    --color-accent-soft: #f6e0d2;
+    --color-gold: #b8862c;
+    --color-gold-soft: #f5e6c4;
+    --color-line: #e7dcc7;
     --color-success: #4e6b3a;
     --color-danger: #b23a2e;
-    --color-dark-surface: #201812;
-    --color-dark-surface-text: #ede3d5;
+    --color-dark-surface: #1c130c;
+    --color-dark-surface-text: #ede2d2;
 
-    --shadow-card: 0 1px 2px rgb(43 33 24 / 0.06), 0 4px 12px rgb(43 33 24 / 0.06);
-    --shadow-raised: 0 8px 24px rgb(43 33 24 / 0.12);
-    --shadow-soft: 0 1px 3px rgb(43 33 24 / 0.08);
+    --shadow-card: 0 1px 2px rgb(28 19 12 / 0.04), 0 8px 24px rgb(28 19 12 / 0.07);
+    --shadow-raised: 0 12px 40px rgb(28 19 12 / 0.16);
+    --shadow-soft: 0 1px 3px rgb(28 19 12 / 0.08);
 
-    --radius-sm: 6px;
-    --radius-md: 10px;
-    --radius-lg: 16px;
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 22px;
+
+    --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+    --spacing-hero-gallery: 40rem;
+    --spacing-hero-gallery-mobile: 22rem;
+    --spacing-hero-min: 85svh;
+    --animate-hero-marquee: hero-marquee 42s linear infinite;
+}
+
+.hero-split {
+    background: radial-gradient(ellipse at 80% 20%, var(--color-gold-soft), transparent 55%), var(--color-surface);
+}
+
+.hero-gallery-window {
+    mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+}
+
+.hero-gallery-track {
+    animation: var(--animate-hero-marquee);
+    will-change: transform;
+}
+
+.hero-gallery-track-reverse {
+    animation-direction: reverse;
+    animation-duration: 50s;
+}
+
+.hero-gallery:hover .hero-gallery-track,
+.hero-gallery:focus-within .hero-gallery-track,
+.hero-gallery.is-paused .hero-gallery-track {
+    animation-play-state: paused;
+}
+
+@keyframes hero-marquee {
+    from { transform: translateY(0); }
+    to { transform: translateY(-50%); }
+}
+
+:where(a, button, input):focus-visible {
+    outline: 2px solid var(--color-accent-deep);
+    outline-offset: 4px;
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    text-rendering: optimizeLegibility;
+    font-feature-settings: 'kern';
+}
+
+::selection {
+    background-color: var(--color-accent);
+    color: #fff;
+}
+
+.font-display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: 0;
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-up {
+    animation: fade-up 0.7s var(--ease-out-soft) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .hero-gallery-track {
+        animation: none;
+        transform: none;
+        will-change: auto;
+    }
+
+    .hero-gallery-window {
+        overflow-y: auto;
+        mask-image: none;
+    }
+
+    .hero-gallery-copy,
+    .hero-gallery-controls {
+        display: none;
+    }
+
+    .animate-fade-up {
+        animation: none;
+    }
 }

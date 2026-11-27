@@ -8,7 +8,7 @@ class PriceService
 {
     public function __construct(
         private string $currency = 'SAR',
-        private string $locale = 'en',
+        private string $locale = 'ar',
     ) {}
 
     /**
@@ -27,8 +27,15 @@ class PriceService
         $decimals = $value === floor($value) ? 0 : 2;
         $number = Number::format($value, precision: $decimals, maxPrecision: $decimals, locale: $this->locale);
 
-        return $this->locale === 'ar'
-            ? "{$number} {$this->currency}"
-            : "{$this->currency} {$number}";
+        if ($this->locale === 'ar') {
+            $currencyLabel = match ($this->currency) {
+                'SAR' => 'ر.س',
+                default => $this->currency,
+            };
+
+            return "{$number} {$currencyLabel}";
+        }
+
+        return "{$this->currency} {$number}";
     }
 }

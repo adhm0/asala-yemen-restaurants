@@ -39,6 +39,7 @@ class DatabaseSeeder extends Seeder
         $menu = $this->seedMenu($branches);
         $this->seedAllergens($menu['products']);
         $this->seedInquiries();
+        $this->call(HeroSeeder::class);
     }
 
     private function seedMediaDefaults(): void
@@ -53,7 +54,7 @@ class DatabaseSeeder extends Seeder
         User::firstOrCreate(
             ['email' => 'admin@asala.test'],
             [
-                'name' => 'Admin',
+                'name' => 'المدير',
                 'password' => 'password',
             ],
         );
@@ -169,7 +170,7 @@ class DatabaseSeeder extends Seeder
             'subtitle' => ['ar' => 'مكونات طازجة من أفضل الموردين', 'en' => 'Fresh ingredients from the best suppliers'],
             'media_type' => 'image',
             'media_path' => 'media/defaults/hero.svg',
-            'cta_text' => ['ar' => 'احجز طاولة', 'en' => 'Book a Table'],
+            'cta_text' => ['ar' => 'تواصل معنا', 'en' => 'Contact Us'],
             'cta_url' => '#contact',
             'sort_order' => 1,
         ]);
@@ -266,11 +267,11 @@ class DatabaseSeeder extends Seeder
     private function seedInquiries(): void
     {
         ContactMessage::create([
-            'name' => 'Sara Al',
+            'name' => 'سارة العلي',
             'email' => 'sara@example.com',
             'phone' => '+966 55 000 0000',
-            'subject' => 'حجز طاولة',
-            'message' => 'أرغب في حجز طاولة لستة أشخاص مساء الجمعة.',
+            'subject' => 'استفسار عام',
+            'message' => 'أود الاستفسار عن أوقات العمل وموقع الفرع.',
             'is_read' => false,
         ]);
     }

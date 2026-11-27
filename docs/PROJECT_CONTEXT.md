@@ -1,198 +1,144 @@
-# Project Context — Asala Restaurant
+# Asala Restaurant — Project Guide
 
-Live source of truth for anyone (human or AI) starting work on this project.
-Read this first. It explains what was built, how, and the decisions that must
-be respected going forward.
+Start here when beginning work. This guide summarizes the current repository and points to the focused source documents. Treat implementation, migrations, and installed package versions as authoritative if they differ from this guide. Read `docs/PROGRESS.md` for the current stopping point and next work.
 
-> Stack facts: **Laravel 13.29** · **PHP 8.5** · **Filament 5.7** · **Tailwind v4** ·
-> **PostgreSQL 18** · **Livewire 4** · **Node 24**
+## At a glance
 
----
+- **Product:** single-tenant, Arabic-first restaurant website with public landing/menu pages and a Filament admin dashboard.
+- **Stack:** PHP 8.5, Laravel 13, Filament 5, Livewire 4 (admin), Blade + Alpine.js (public), Tailwind CSS 4, Vite 8, PostgreSQL.
+- **Locales:** Arabic and English content stored in JSON translatable columns. Public experience is RTL-first.
+- **Admin:** `/admin`; manage restaurant/brand data, menu, branches, landing content, hero, media defaults, and contact inquiries.
+- **Public routes:** `/` (home), `/menu`, `POST /contact`.
 
-## 1. What this project is
+## Read only what your task needs
 
-A single-tenant restaurant website with:
-
-- A **public landing page** (hero slider, sections, menu, testimonials, contact)
-- A **Filament admin dashboard** that controls all landing-page content,
-  categories, products, prices, branches, and inquiries
-- **Multi-branch** support: each branch has phones, working hours (multi-shift),
-  map coordinates, and per-branch product availability/prices
-- **Arabic-first (RTL)** with English as a secondary language
-- **Localization** via JSON translatable columns (spatie/laravel-translatable)
-
-## 2. What has been done so far
-
-### Foundation
-- Fresh Laravel 13 project created at `C:\laravelprojects\asala_res`
-- **Laravel Boost** installed and configured (guidelines synced to `AGENTS.md`,
-  skills in `.agents/skills/`)
-- **Filament 5.7** installed, panel created at `app/Providers/Filament/AdminPanelProvider.php`,
-  path `/admin`
-- **PostgreSQL connection** configured in `.env`:
-  `DB_CONNECTION=pgsql`, `DB_HOST=127.0.0.1`, `DB_PORT=5432`,
-  `DB_DATABASE=asala_res`, `DB_USERNAME=postgres`
-- Base migrations (users, cache, jobs) applied; migration table created
-- Admin user on PostgreSQL: `admin@asala.test` / `password` *(recreate if needed)*
-- Frontend: Vite + Tailwind v4 builds cleanly (`npm run build`)
-
-### Documentation (read these)
-| Doc | Purpose |
+| Task | Start with |
 | --- | --- |
-| `docs/design-system/README.md` | Design system index |
-| `docs/design-system/01-07` | Colors, typography, tokens, components, landing page, menu |
-| `docs/architecture/backend.md` | **Repository → Service → Controller** pattern |
-| `docs/architecture/frontend.md` | Blade components + Alpine + Tailwind (no SPA) |
-| `docs/database-schema-review.md` | *(planned)* Schema review notes |
+| Any new task / resume | This file, then [`PROGRESS.md`](./PROGRESS.md) |
+| Backend layering | [`architecture/backend.md`](./architecture/backend.md), `.ai/rules/architecture.md` |
+| Blade, CSS, Filament UI | [`architecture/frontend.md`](./architecture/frontend.md), [`design-system/README.md`](./design-system/README.md), `.ai/rules/design-system.md` |
+| Visual design / tokens | The relevant `design-system/01-07` page; token source is `resources/css/app.css` |
+| Database/model changes | Relevant migration, model and `.ai/rules/architecture.md`; use Boost schema for actual DB state |
+| Filament resource changes | Relevant resource/form/table and the Filament-specific notes below |
+| Tests | Relevant test file under `tests/`; test suite uses PHPUnit |
 
-### Enforced rules (`.ai/rules/`)
-- `index.md` — maps file globs → rule files (READ THIS before editing)
-- `design-system.md` — frontend tokens, RTL, admin-managed content
-- `architecture.md` — layering, thin controllers, services, view models
-- `docs/*` referenced from `.ai/rules/*` are **load-bearing**, not decoration
+Do not load every document or source file by default. Use the map below to inspect the paths involved in the requested change. `.ai/rules/index.md` maps path globs to mandatory rules before code edits.
 
-## 3. Approved database schema (v2.1)
+## Repository map
 
-Written by the user, reviewed and approved. Source of truth for all migrations.
+```text
+app/
+  Enums/                         Domain enums
+  Filament/Resources/            Admin resources, schemas, tables, pages
+  Http/Controllers/              Thin public HTTP endpoints
+  Http/Requests/                 Request validation
+  Models/                        Eloquent models and model concerns
+  Repositories/Contracts/        Repository interfaces
+  Repositories/Eloquent/         Query implementations
+  Services/                      Business logic and orchestration
+  ViewModels/                    Typed data prepared for Blade
+resources/views/
+  pages/                         Home and menu pages
+  components/                    Public UI and <x-layouts.*> layout components
+resources/css/app.css             Tailwind v4 theme/tokens and custom styles
+routes/web.php                   Public routes
+database/migrations/              Database schema history/source
+database/factories/,seeders/       Test/demo data and initial setup
+tests/                            PHPUnit unit and feature coverage
+docs/                             Architecture, design system, this guide
+.ai/rules/                        Path-scoped coding and product constraints
+```
 
-### Tables (13 + pivots)
-1. `restaurants` — brand identity, SEO, `default_currency` (VARCHAR(3))
-2. `branches` — locations, coords, `is_main`, `is_active`, soft deletes
-3. `branch_phones` — multi-contact per branch (type enum, `is_primary`)
-4. `branch_working_hours` — multi-shift (`shift_number`), cross-midnight OK
-5. `social_links` — brand social profiles
-6. `hero_slides` — carousel media + CTAs, soft deletes
-7. `landing_sections` — keyed content blocks (`section_key`), soft deletes
-8. `categories` — hierarchical (self-ref `parent_id SET NULL`), soft deletes
-9. `products` — price, offer_price, dietary flags, SEO, soft deletes
-10. `branch_product` — per-branch availability + price overrides (pivot PK)
-11. `product_images` — gallery, `is_primary`
-12. `allergens` + `allergen_product` — M2M allergens
-13. `contact_messages` — visitor inquiries
+## Architecture and request flow
 
-### Key rules baked into the schema
-- **Translatable fields are `JSON` columns** (e.g. `{"ar":"...","en":"..."}`)
-- **Slugs unique with soft deletes:** `UNIQUE (slug, deleted_at)`
-- **Indexes:** all FKs + hot query composites
-  (`category_id,is_available,sort_order`, `is_featured,is_available,sort_order`,
-  `restaurant_id,is_active,sort_order`, `is_read,created_at`)
-- **Storage paths are relative** (`media/products/burger.webp`) — resolved via
-  accessors/CDN at render time
-- `products.category_id` → `RESTRICT`; children → `CASCADE`
-- `is_main` single-per-restaurant: app-layer enforcement (model booted hook)
+Public pages follow **Route → Controller → Service → View Model → Blade**. Controllers stay thin; services own decisions and orchestration. Repositories are used for non-trivial/reused data access only, with contracts in `app/Repositories/Contracts` and Eloquent implementations in `app/Repositories/Eloquent`. Bindings are registered by `RepositoryServiceProvider` in `bootstrap/providers.php`.
 
-## 4. Architecture decisions (enforced)
+Filament resources access models directly, bypassing public controllers. Put shared business rules in reusable services/model behavior, not only in an admin form. The public site uses server-rendered Blade; Alpine is for small progressive interactions, not rendering SEO-critical content.
 
-- **Backend:** Repository → Service → Controller. Controllers thin, Services own
-  business logic, Repositories wrap data access. Filament bypasses controllers
-  but shares Services. See `docs/architecture/backend.md`.
-- **Frontend:** Server-rendered Blade components + Alpine.js for small
-  interactions. Services return View Models/DTOs; Blade stays dumb.
-  See `docs/architecture/frontend.md`.
-- **Design:** Elegant & warm (amber/terracotta on cream), Arabic-first RTL.
-  Design tokens live in `resources/css/app.css` under Tailwind v4 `@theme`.
-  See `docs/design-system/`.
+### Current public flow
 
-## 5. Built code map (models → repos → services → seeders)
+- `GET /` → `HomeController` → `LandingService` → `LandingView` → `pages.home`.
+- The landing service also uses `HeroService` to produce a `HeroView` from the active `home` hero setting, its gallery, and selected popular categories.
+- `GET /menu` → `MenuController` → `MenuService` → menu View Model → `pages.menu`; supports branch pricing/availability and query filtering.
+- `POST /contact` → `ContactMessageController` + `StoreContactMessageRequest` → `ContactMessageService`.
 
-### Enums — `app/Enums/`
-- `BranchPhoneType` (mobile, landline, whatsapp, hotline)
-- `MediaType` (image, video)
-- `SocialPlatform` (instagram, tiktok, facebook, x, snapchat)
+## Domain model
 
-### Default images / media fallback (NEVER null to frontend)
-- Bundled SVG placeholders in `public/media/defaults/` (product, hero, category, logo, favicon, og-image)
-- `media_defaults` table — admin-managed per-key overrides (uploaded via Filament, replaces the bundled SVG)
-- `MediaService` (`app/Services/MediaService.php`) — `url(?path, defaultKey)` resolves stored path → URL, falls back to admin default → bundled SVG
-- `HasMediaDefaults` trait (`app/Models/Concerns/`) — adds `mediaUrl`, `mediaUrlFromPath`, `mediaDefaultUrl` helpers
-- Model accessors: `Restaurant::logo_url/favicon_url/og_image_url`, `HeroSlide::media_url/poster_url`, `Category::image_url`, `LandingSection::image_url`, `Product::primary_image_url`, `Allergen::icon_url`
-- Filament resource: `app/Filament/Resources/MediaDefaults/` → `/admin/media-defaults`
-- `media` disk in `config/filesystems.php` rooted at `public/` (stored paths like `media/products/burger.webp` served directly)
+Key data groups (confirm exact columns/constraints in migrations):
 
-### Models — `app/Models/`
-| Model | Notes |
+- **Restaurant and locations:** `restaurants`, `branches`, `branch_phones`, `branch_working_hours`, `social_links`.
+- **Menu:** `categories`, `products`, `product_images`, `allergens`, `allergen_product`, `branch_product`.
+- **Landing content:** `hero_settings`, `hero_gallery_images`, `hero_setting_category`, `hero_slides`, `landing_sections`.
+- **Operations:** `contact_messages`, `media_defaults`, plus Laravel users/cache/queue tables.
+
+Most public-facing multilingual text uses JSON translations via Spatie Translatable. Media paths are relative paths on the configured `media` disk; `MediaService` and `HasMediaDefaults` resolve actual URLs and fallbacks. Do not assume the earlier schema proposal is still complete: migrations now include the hero settings/gallery/category tables.
+
+### Important behavior and traps
+
+- `WorkingHoursService` handles multi-shift hours and cross-midnight spillover; `BranchWorkingHour` keeps SQL TIME values as strings for that logic.
+- Product menu availability and branch price overrides are resolved by menu services/model relationships; do not duplicate pricing rules in Blade.
+- Branch main-location and product offer-price constraints are documented in their models, service, and admin validation; inspect current code before changing them.
+- The branch/product pivot has a surrogate `id` plus timestamps to support Filament repeater editing. `BranchProduct` is an incrementing Pivot model; `Product::branchOverrides()` is the admin write relationship and `branches()` is used for reads.
+- Postgres cannot order a JSON-translated name like an ordinary string in common Filament relationship helpers. Use options ordered by plain columns (see `.ai/rules/architecture.md`).
+- Public layout components are in `resources/views/components/layouts/`, so `<x-layouts.app>` resolves there; there is no public `resources/views/layouts/` layout convention.
+- Hero external/internal links are validated in the form and checked by `HeroService::safeLink()` before rendering.
+- Keep frontend additions RTL-native and use the tokens in `resources/css/app.css`; admin-managed copy/media should not be hard-coded into public views.
+
+## Service and View Model index
+
+| Class | Responsibility |
 | --- | --- |
-| `Restaurant` | Translatable: name, description, meta_* |
-| `Branch` | `is_main` single-per-restaurant via `saving` hook; scopes `active`, `main`, `ordered` |
-| `BranchPhone` | Casts `type` → `BranchPhoneType` |
-| `BranchWorkingHour` | TIME stored as string (no datetime cast — cross-midnight logic needs raw times) |
-| `SocialLink` | Casts `platform` → `SocialPlatform` |
-| `HeroSlide` | Translatable title/subtitle/cta_text; casts `media_type` → `MediaType` |
-| `LandingSection` | Unique `section_key`; translatable title/content |
-| `Category` | Self-ref `parent`/`children`; scopes `active`, `root`, `ordered` |
-| `Product` | **`availableForBranch(Branch)` scope** = whereDoesntHave pivot marked unavailable (default-available semantics) |
-| `ProductImage` | `is_primary` flag |
-| `Allergen` | Translatable name |
-| `ContactMessage` | Scope `unread` |
+| `LandingService` | Assemble restaurant, hero, landing sections, featured products, branches/open status |
+| `HeroService` | Resolve active home hero into headline, CTAs, search, popular categories, and three gallery columns |
+| `MenuService` | Resolve categories/products, branch availability and price overrides into menu View Models |
+| `WorkingHoursService` | Evaluate branch open status across shifts and midnight |
+| `SettingsService` | Resolve restaurant, default branch, currency, locale |
+| `PriceService` | Currency and locale-aware display formatting |
+| `MediaService` | Resolve media paths and layered fallback images |
+| `ContactMessageService` | Store and mark visitor messages read |
 
-All models use Laravel 13 PHP attributes (`#[Fillable([...])]`), `HasTranslations`
-from spatie (JSON `$translatable` arrays), and `SoftDeletes` where the schema
-specified it. Pivot access via `->withPivot([...])`.
+## Admin resource index
 
-### Repositories — `app/Repositories/`
-- `Contracts/MenuRepository` + `Eloquent/EloquentMenuRepository` — menu + featured for branch
-- `Contracts/BranchRepository` + `Eloquent/EloquentBranchRepository` — active/main branches, working hours
-- Bound in `app/Providers/RepositoryServiceProvider.php` (auto-registered in `bootstrap/providers.php`)
+Resources live under `app/Filament/Resources/` and the panel provider is `app/Providers/Filament/AdminPanelProvider.php`.
 
-### Services — `app/Services/`
-- `MenuService` — returns **`MenuView`/`CategoryView`/`ProductView`** DTOs (in `app/ViewModels/`), applies branch price overrides
-- `PriceService` — currency formatting, RTL-aware (Arabic-Indic digits, `ر.س`)
-- `WorkingHoursService` — `isOpen(Branch, ?CarbonImmutable)`, handles multi-shift + cross-midnight spillover
-- `ContactMessageService` — store + markAsRead
+| Resource | Domain |
+| --- | --- |
+| Products, Categories, Allergens | Menu catalogue |
+| Branches | Locations, phones, working shifts |
+| HeroSettings | Main home hero content and popular category selections |
+| Hero Gallery | Dedicated sortable table at `/admin/hero-settings/hero-gallery-images` for home hero gallery images |
+| HeroSlides, LandingSections | Landing page content records |
+| Restaurants, SocialLinks | Brand settings |
+| ContactMessages | Inquiry inbox |
+| MediaDefaults | Replacement images for built-in fallback keys |
 
-### Factories & Seeders
-- Factories for Restaurant, Branch, HeroSlide, LandingSection, Category, Product, Allergen
-- `DatabaseSeeder` seeds: admin user, restaurant + social links, 2 branches with phones + hours, hero slides, landing sections, 1 category + 3 products, allergens, contact message
+Translatable Filament resources use `lara-zeus/spatie-translatable` v2 and shared `IsTranslatable` concern. Use the current Filament 5 API and sibling resources as examples.
 
-### Tests — `tests/Feature/Services/`
-- `WorkingHoursServiceTest` — 7 tests (single/multi shift, cross-midnight, closure)
-- `MenuServiceTest` — 5 tests (branch pricing override, availability, fallback, featured)
-- `tests/Feature/Filament/ProductResourceTest` — 5 tests (list/create/edit render, validation, translatable create)
-- Run: `php artisan test --compact`
+## Frontend and design
 
-### Filament (v5) admin
-- **Translatable integration:** official `filament/spatie-laravel-translatable-plugin` is v3-only (abandoned). Using **`lara-zeus/spatie-translatable` v2** (Filament v5 compatible). Registered in `AdminPanelProvider` with locales `['ar', 'en']`. Resources apply `LaraZeus\SpatieTranslatable\Resources\Concerns\Translatable` + page traits + `LocaleSwitcher::make()` header action.
-- **`ProductResource`** (`app/Filament/Resources/Products/`) — translatable name/description/SEO, price + `offer_price` (validated `< price` via `lt('price')`), category select, dietary toggles, image gallery repeater (disk `media`, dir `media/products`), allergen checkbox list, branch overrides repeater, soft-delete actions.
-- **Pivot schema note:** `branch_product` now has an `id` PK + `timestamps` + `UNIQUE(branch_id, product_id)` instead of composite PK — required so Filament's repeater can edit pivot rows. `BranchProduct` extends `Pivot` with `$incrementing = true`; `Product::branchOverrides()` is a `HasMany` used by the form repeater (the `branches()` BelongsToMany is still used for reads in services).
-- **User model** implements `Filament\Models\Contracts\FilamentUser` (`canAccessPanel` returns true — single admin dashboard).
+- Tailwind v4 is CSS-first; `resources/css/app.css` defines `@theme` values and custom hero styles.
+- Visual style is warm cream, terracotta and gold; Arabic-first with RTL layout.
+- Use logical spacing/direction utilities (`ps-*`, `pe-*`, `start-*`, `end-*`), shared color/typography tokens, and reduced-motion support.
+- Detailed specifications are in [`design-system/README.md`](./design-system/README.md) and its linked pages.
+- Vite entries are configured in `vite.config.js`; frontend dependencies are in `package.json` (Alpine.js, Tailwind, Vite).
 
-## 6. What's next
+## Tests and routine commands
 
-- [x] Foundation, docs, DB connection
-- [x] Migrations for the 13 tables
-- [x] Models + spatie translatable + scopes
-- [x] Repositories + Services
-- [x] Factories + seeders
-- [x] Tests for core services (WorkingHours cross-midnight, Menu branch pricing)
-- [x] Default image placeholders + admin-managed media defaults (MediaService, Filament resource)
-- [x] Filament v5 resources: `ProductResource` (translatable, gallery, allergens, branch overrides)
-- [x] Filament v5 resources: Categories, Branches (phones + shifts), HeroSlides, LandingSections, Restaurants (singular), SocialLinks, Allergens, ContactMessages (inbox)
-- [ ] Public Blade views (landing, menu)
-
-## Admin resource map (`/admin`)
-
-| Resource | Group | Notes |
-| --- | --- | --- |
-| `Products` | Menu | translatable, gallery, allergens, branch overrides repeater |
-| `Categories` | Menu | parent/child, image |
-| `Allergens` | Menu | translatable, icon |
-| `Branches` | Locations | phones + working-hours repeaters, coords |
-| `HeroSlides` | Landing | media image/video + poster, CTA |
-| `LandingSections` | Landing | keyed content, markdown body |
-| `Restaurants` | Settings | **singular** (no list/create; routes to edit page; `getIndexUrl` overridden) |
-| `SocialLinks` | Settings | platform enum, ordering |
-| `ContactMessages` | Settings | read-only inbox; viewing marks as read |
-| `MediaDefaults` | Settings | default images per key |
-
-Translatable resources share `App\Filament\Resources\Concerns\IsTranslatable` (ar/en).
-
-## 7. Commands
+Tests are PHPUnit feature tests, especially for services, controllers, and Filament resources.
 
 ```bash
-php artisan migrate                 # run migrations
-php artisan tinker                  # debug
-php artisan test --compact          # run tests
-npm run build                       # build frontend
-npm run dev                         # vite dev server
-vendor/bin/pint --dirty             # format changed PHP files
+php artisan test --compact
+php artisan test --compact tests/Feature/Services/MenuServiceTest.php
+npm run build
+npm run dev
+php artisan route:list --except-vendor
 ```
+
+After PHP edits run `vendor/bin/pint --dirty --format agent`. Do not run migrations or seeders against a shared/production database without explicit context. `DatabaseSeeder` is demo/setup data, not a production-safe deployment action by assumption.
+
+## Documentation maintenance
+
+- Keep this page as a stable, navigable architecture summary, not a chronological work log.
+- Update [`PROGRESS.md`](./PROGRESS.md) at a meaningful stopping point: date, completed work, current state, next actions, and verification performed.
+- Update a focused architecture/design doc when the underlying convention changes.
+- Code and migrations win over statements in docs; reconcile stale documentation when discovered.

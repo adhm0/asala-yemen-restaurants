@@ -12,6 +12,15 @@ export default defineConfig({
                 bunny('Instrument Sans', {
                     weights: [400, 500, 600],
                 }),
+                bunny('Playfair Display', {
+                    weights: [600, 700],
+                }),
+                bunny('Amiri', {
+                    weights: [400, 700],
+                }),
+                bunny('Tajawal', {
+                    weights: [400, 500, 700, 900],
+                }),
             ],
         }),
         tailwindcss(),

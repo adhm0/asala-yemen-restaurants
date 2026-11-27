@@ -19,20 +19,19 @@ class MenuService
     /**
      * Resolve the full menu for a branch as a render-ready MenuView.
      * Branch-specific price overrides from the pivot are applied.
-     *
-     * @return Collection<int, CategoryView>
      */
-    public function menuForBranch(Branch $branch, string $currency = 'SAR', string $locale = 'en'): MenuView
+    public function menuForBranch(Branch $branch, string $currency = 'SAR', string $locale = 'en', string $search = '', ?string $categorySlug = null): MenuView
     {
         $priceService = new PriceService($currency, $locale);
 
         $categories = $this->menuRepository
-            ->menuForBranch($branch)
+            ->menuForBranch($branch, trim($search), $categorySlug)
             ->map(fn ($category) => new CategoryView(
                 id: $category->id,
                 name: $category->name,
                 slug: $category->slug,
                 imagePath: $category->image_path,
+                description: $category->description,
                 products: $category->products->map(
                     fn (Product $product) => $this->toProductView($product, $branch, $priceService),
                 ),
@@ -53,6 +52,25 @@ class MenuService
         return $this->menuRepository
             ->featuredForBranch($branch)
             ->map(fn (Product $product) => $this->toProductView($product, $branch, $priceService));
+    }
+
+    /**
+     * Active menu categories for the homepage teaser.
+     *
+     * @return Collection<int, CategoryView>
+     */
+    public function categoriesForBranch(Branch $branch, int $limit = 4): Collection
+    {
+        return $this->menuRepository
+            ->categoriesForBranch($branch, $limit)
+            ->map(fn ($category): CategoryView => new CategoryView(
+                id: $category->id,
+                name: $category->name,
+                slug: $category->slug,
+                imagePath: $category->image_url,
+                description: $category->description,
+                products: collect(),
+            ));
     }
 
     private function toProductView(Product $product, Branch $branch, PriceService $priceService): ProductView

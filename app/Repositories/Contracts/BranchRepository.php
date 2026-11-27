@@ -19,6 +19,8 @@ interface BranchRepository
 
     public function mainBranch(): ?Branch;
 
+    public function defaultBranch(): ?Branch;
+
     /**
      * Working hours for a branch, keyed by day_of_week (with all shifts).
      *

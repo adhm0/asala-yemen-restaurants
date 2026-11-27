@@ -64,7 +64,7 @@ class ProductResourceTest extends TestCase
 
         Livewire::test(CreateProduct::class)
             ->fillForm([
-                'name' => 'Asala Burger',
+                'name' => 'برجر أصالة',
                 'slug' => 'asala-burger',
                 'category_id' => $category->id,
                 'price' => 25,
@@ -74,7 +74,7 @@ class ProductResourceTest extends TestCase
             ->assertHasNoFormErrors();
 
         $this->assertDatabaseHas('products', [
-            'name->en' => 'Asala Burger',
+            'name->ar' => 'برجر أصالة',
         ]);
     }
 }
