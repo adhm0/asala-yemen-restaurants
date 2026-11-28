@@ -1,0 +1,109 @@
+{
+  "_amiri-400-normal-Bv6IM0kz.woff": {
+    "file": "assets/amiri-400-normal-Bv6IM0kz.woff",
+    "src": "_amiri-400-normal-Bv6IM0kz.woff"
+  },
+  "_amiri-400-normal-Czk41Rjn.woff2": {
+    "file": "assets/amiri-400-normal-Czk41Rjn.woff2",
+    "src": "_amiri-400-normal-Czk41Rjn.woff2"
+  },
+  "_amiri-700-normal-BH9dHmOv.woff": {
+    "file": "assets/amiri-700-normal-BH9dHmOv.woff",
+    "src": "_amiri-700-normal-BH9dHmOv.woff"
+  },
+  "_amiri-700-normal-DIjoEGk6.woff2": {
+    "file": "assets/amiri-700-normal-DIjoEGk6.woff2",
+    "src": "_amiri-700-normal-DIjoEGk6.woff2"
+  },
+  "_fonts-BJdoPl-n.css": {
+    "file": "assets/fonts-BJdoPl-n.css",
+    "src": "_fonts-BJdoPl-n.css"
+  },
+  "_instrument-sans-400-normal-D1W7dsQl.woff": {
+    "file": "assets/instrument-sans-400-normal-D1W7dsQl.woff",
+    "src": "_instrument-sans-400-normal-D1W7dsQl.woff"
+  },
+  "_instrument-sans-400-normal-DRC__1Mx.woff2": {
+    "file": "assets/instrument-sans-400-normal-DRC__1Mx.woff2",
+    "src": "_instrument-sans-400-normal-DRC__1Mx.woff2"
+  },
+  "_instrument-sans-500-normal-Dk9ku72i.woff2": {
+    "file": "assets/instrument-sans-500-normal-Dk9ku72i.woff2",
+    "src": "_instrument-sans-500-normal-Dk9ku72i.woff2"
+  },
+  "_instrument-sans-500-normal-Z6ESRlEs.woff": {
+    "file": "assets/instrument-sans-500-normal-Z6ESRlEs.woff",
+    "src": "_instrument-sans-500-normal-Z6ESRlEs.woff"
+  },
+  "_instrument-sans-600-normal-B7fBEWYG.woff2": {
+    "file": "assets/instrument-sans-600-normal-B7fBEWYG.woff2",
+    "src": "_instrument-sans-600-normal-B7fBEWYG.woff2"
+  },
+  "_instrument-sans-600-normal-B9e8oLYv.woff": {
+    "file": "assets/instrument-sans-600-normal-B9e8oLYv.woff",
+    "src": "_instrument-sans-600-normal-B9e8oLYv.woff"
+  },
+  "_playfair-display-600-normal-CZLGqjJe.woff2": {
+    "file": "assets/playfair-display-600-normal-CZLGqjJe.woff2",
+    "src": "_playfair-display-600-normal-CZLGqjJe.woff2"
+  },
+  "_playfair-display-600-normal-CxxueQ0Z.woff": {
+    "file": "assets/playfair-display-600-normal-CxxueQ0Z.woff",
+    "src": "_playfair-display-600-normal-CxxueQ0Z.woff"
+  },
+  "_playfair-display-700-normal-Bc_1Q1cG.woff": {
+    "file": "assets/playfair-display-700-normal-Bc_1Q1cG.woff",
+    "src": "_playfair-display-700-normal-Bc_1Q1cG.woff"
+  },
+  "_playfair-display-700-normal-CuDiGg7c.woff2": {
+    "file": "assets/playfair-display-700-normal-CuDiGg7c.woff2",
+    "src": "_playfair-display-700-normal-CuDiGg7c.woff2"
+  },
+  "_tajawal-400-normal-BVNSOH3d.woff2": {
+    "file": "assets/tajawal-400-normal-BVNSOH3d.woff2",
+    "src": "_tajawal-400-normal-BVNSOH3d.woff2"
+  },
+  "_tajawal-400-normal-BdYcZznU.woff": {
+    "file": "assets/tajawal-400-normal-BdYcZznU.woff",
+    "src": "_tajawal-400-normal-BdYcZznU.woff"
+  },
+  "_tajawal-500-normal-CoYeBiSI.woff2": {
+    "file": "assets/tajawal-500-normal-CoYeBiSI.woff2",
+    "src": "_tajawal-500-normal-CoYeBiSI.woff2"
+  },
+  "_tajawal-500-normal-DU9v6xgj.woff": {
+    "file": "assets/tajawal-500-normal-DU9v6xgj.woff",
+    "src": "_tajawal-500-normal-DU9v6xgj.woff"
+  },
+  "_tajawal-700-normal-BypgxfGb.woff2": {
+    "file": "assets/tajawal-700-normal-BypgxfGb.woff2",
+    "src": "_tajawal-700-normal-BypgxfGb.woff2"
+  },
+  "_tajawal-700-normal-CV3bxpHe.woff": {
+    "file": "assets/tajawal-700-normal-CV3bxpHe.woff",
+    "src": "_tajawal-700-normal-CV3bxpHe.woff"
+  },
+  "_tajawal-900-normal-BsVXXeFR.woff": {
+    "file": "assets/tajawal-900-normal-BsVXXeFR.woff",
+    "src": "_tajawal-900-normal-BsVXXeFR.woff"
+  },
+  "_tajawal-900-normal-DURQZvFY.woff2": {
+    "file": "assets/tajawal-900-normal-DURQZvFY.woff2",
+    "src": "_tajawal-900-normal-DURQZvFY.woff2"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-DZo1hA2v.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-B2TPDAdI.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  }
+}
