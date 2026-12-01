@@ -18,7 +18,7 @@ class SocialLinksTable
         return $table
             ->columns([
                 IconColumn::make('platform')
-                    ->label('')
+                    ->label('الأيقونة')
                     ->icon(fn (string $state): string => match ($state) {
                         'instagram' => 'heroicon-o-camera',
                         'tiktok' => 'heroicon-o-musical-note',
@@ -28,20 +28,24 @@ class SocialLinksTable
                         default => 'heroicon-o-link',
                     }),
 
-                TextColumn::make('platform'),
+                TextColumn::make('platform')
+                    ->label('المنصة'),
 
                 TextColumn::make('url')
+                    ->label('الرابط')
                     ->searchable()
                     ->limit(40),
 
-                ToggleColumn::make('is_active'),
+                ToggleColumn::make('is_active')
+                    ->label('نشط'),
 
                 TextColumn::make('sort_order')
+                    ->label('الترتيب')
                     ->sortable(),
             ])
             ->filters([
                 TernaryFilter::make('is_active')
-                    ->label('Active'),
+                    ->label('نشط'),
             ])
             ->recordActions([
                 EditAction::make(),

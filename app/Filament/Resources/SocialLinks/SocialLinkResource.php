@@ -21,7 +21,13 @@ class SocialLinkResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedShare;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Settings';
+    protected static string|UnitEnum|null $navigationGroup = 'الإعدادات';
+
+    protected static ?string $navigationLabel = 'حسابات التواصل';
+
+    protected static ?string $modelLabel = 'حساب تواصل';
+
+    protected static ?string $pluralModelLabel = 'حسابات التواصل';
 
     public static function form(Schema $schema): Schema
     {

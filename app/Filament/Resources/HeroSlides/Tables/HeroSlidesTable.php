@@ -21,22 +21,26 @@ class HeroSlidesTable
         return $table
             ->columns([
                 ImageColumn::make('media_url')
-                    ->label('Preview')
+                    ->label('المعاينة')
                     ->height(48),
 
                 TextColumn::make('title')
+                    ->label('العنوان')
                     ->searchable(),
 
-                TextColumn::make('media_type'),
+                TextColumn::make('media_type')
+                    ->label('نوع الوسائط'),
 
-                ToggleColumn::make('is_active'),
+                ToggleColumn::make('is_active')
+                    ->label('نشط'),
 
                 TextColumn::make('sort_order')
+                    ->label('الترتيب')
                     ->sortable(),
             ])
             ->filters([
                 TernaryFilter::make('is_active')
-                    ->label('Active'),
+                    ->label('نشط'),
                 TrashedFilter::make(),
             ])
             ->recordActions([

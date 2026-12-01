@@ -20,20 +20,24 @@ class LandingSectionsTable
         return $table
             ->columns([
                 TextColumn::make('section_key')
+                    ->label('مفتاح القسم')
                     ->searchable(),
 
                 TextColumn::make('title')
+                    ->label('العنوان')
                     ->searchable(),
 
-                ToggleColumn::make('is_active'),
+                ToggleColumn::make('is_active')
+                    ->label('نشط'),
 
                 TextColumn::make('updated_at')
+                    ->label('آخر تحديث')
                     ->dateTime()
                     ->sortable(),
             ])
             ->filters([
                 TernaryFilter::make('is_active')
-                    ->label('Active'),
+                    ->label('نشط'),
                 TrashedFilter::make(),
             ])
             ->recordActions([

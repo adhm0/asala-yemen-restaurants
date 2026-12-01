@@ -24,7 +24,13 @@ class AllergenResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedExclamationTriangle;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Menu';
+    protected static string|UnitEnum|null $navigationGroup = 'القائمة';
+
+    protected static ?string $navigationLabel = 'مسببات الحساسية';
+
+    protected static ?string $modelLabel = 'مسبب حساسية';
+
+    protected static ?string $pluralModelLabel = 'مسببات الحساسية';
 
     public static function form(Schema $schema): Schema
     {

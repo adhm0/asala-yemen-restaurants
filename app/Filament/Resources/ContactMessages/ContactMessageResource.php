@@ -19,7 +19,13 @@ class ContactMessageResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedEnvelope;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Settings';
+    protected static string|UnitEnum|null $navigationGroup = 'الإعدادات';
+
+    protected static ?string $navigationLabel = 'رسائل التواصل';
+
+    protected static ?string $modelLabel = 'رسالة تواصل';
+
+    protected static ?string $pluralModelLabel = 'رسائل التواصل';
 
     public static function form(Schema $schema): Schema
     {

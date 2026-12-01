@@ -12,18 +12,24 @@ class ContactMessageInfolist
     {
         return $schema
             ->schema([
-                Section::make('Message details')
+                Section::make('تفاصيل الرسالة')
                     ->schema([
-                        TextEntry::make('name'),
+                        TextEntry::make('name')
+                            ->label('الاسم'),
                         TextEntry::make('email')
+                            ->label('البريد الإلكتروني')
                             ->copyable(),
                         TextEntry::make('phone')
+                            ->label('رقم الهاتف')
                             ->placeholder('—'),
                         TextEntry::make('subject')
+                            ->label('الموضوع')
                             ->placeholder('—'),
                         TextEntry::make('created_at')
+                            ->label('تاريخ الإرسال')
                             ->dateTime(),
                         TextEntry::make('message')
+                            ->label('الرسالة')
                             ->columnSpanFull(),
                     ])
                     ->columns(2),

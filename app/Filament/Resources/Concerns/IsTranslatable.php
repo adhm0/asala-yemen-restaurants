@@ -10,6 +10,6 @@ trait IsTranslatable
 
     public static function getTranslatableLocales(): array
     {
-        return ['ar', 'en'];
+        return ['ar'];
     }
 }

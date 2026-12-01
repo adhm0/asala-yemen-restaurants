@@ -24,11 +24,17 @@ class ProductResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedSquares2x2;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Menu';
+    protected static string|UnitEnum|null $navigationGroup = 'القائمة';
+
+    protected static ?string $navigationLabel = 'الأطباق والمنتجات';
+
+    protected static ?string $modelLabel = 'طبق';
+
+    protected static ?string $pluralModelLabel = 'الأطباق والمنتجات';
 
     public static function getTranslatableLocales(): array
     {
-        return ['ar', 'en'];
+        return ['ar'];
     }
 
     public static function form(Schema $schema): Schema

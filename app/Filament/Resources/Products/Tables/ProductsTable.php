@@ -23,37 +23,42 @@ class ProductsTable
         return $table
             ->columns([
                 ImageColumn::make('primary_image_url')
-                    ->label('Image')
+                    ->label('الصورة')
                     ->square()
                     ->height(48),
 
                 TextColumn::make('name')
+                    ->label('الاسم')
                     ->searchable()
                     ->sortable(),
 
                 TextColumn::make('category.name')
-                    ->label('Category')
+                    ->label('القسم')
                     ->searchable(),
 
                 TextColumn::make('price')
+                    ->label('السعر')
                     ->money('SAR')
                     ->sortable(),
 
                 TextColumn::make('offer_price')
-                    ->label('Offer')
+                    ->label('سعر العرض')
                     ->money('SAR')
                     ->placeholder('—'),
 
-                ToggleColumn::make('is_featured'),
+                ToggleColumn::make('is_featured')
+                    ->label('مميز'),
 
-                ToggleColumn::make('is_available'),
+                ToggleColumn::make('is_available')
+                    ->label('متاح'),
 
                 TextColumn::make('sort_order')
+                    ->label('الترتيب')
                     ->sortable(),
             ])
             ->filters([
                 SelectFilter::make('category_id')
-                    ->label('Category')
+                    ->label('القسم')
                     ->options(
                         fn () => Category::query()
                             ->active()
@@ -62,13 +67,13 @@ class ProductsTable
                             ->mapWithKeys(fn (Category $category) => [$category->id => $category->name]),
                     ),
                 TernaryFilter::make('is_featured')
-                    ->label('Featured'),
+                    ->label('مميز'),
                 TernaryFilter::make('is_available')
-                    ->label('Available'),
+                    ->label('متاح'),
                 TernaryFilter::make('is_spicy')
-                    ->label('Spicy'),
+                    ->label('حار'),
                 TernaryFilter::make('is_vegetarian')
-                    ->label('Vegetarian'),
+                    ->label('نباتي'),
                 TrashedFilter::make(),
             ])
             ->recordActions([

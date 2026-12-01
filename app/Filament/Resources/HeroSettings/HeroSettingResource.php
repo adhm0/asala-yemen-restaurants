@@ -22,11 +22,11 @@ class HeroSettingResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Landing';
+    protected static string|UnitEnum|null $navigationGroup = 'الصفحة الرئيسية';
 
-    protected static ?string $navigationLabel = 'Hero';
+    protected static ?string $navigationLabel = 'إعدادات الواجهة';
 
-    protected static ?string $modelLabel = 'Hero';
+    protected static ?string $modelLabel = 'إعدادات الواجهة';
 
     public static function form(Schema $schema): Schema
     {

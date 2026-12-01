@@ -17,51 +17,52 @@ class HeroSettingForm
     {
         return $schema
             ->components([
-                Section::make('Hero content')
-                    ->description('Use the language switcher for Arabic and English. The three headline lines have built-in emphasis styles.')
+                Section::make('محتوى الواجهة الرئيسية')
+                    ->description('الأسطر الثلاثة للعنوان الرئيسي تحمل تنسيقات إبراز مدمجة.')
                     ->schema([
-                        Toggle::make('is_active')->label('Show hero')->default(true),
-                        TextInput::make('badge_text')->maxLength(150),
-                        TextInput::make('headline_line_one')->required()->maxLength(100),
-                        TextInput::make('headline_line_two')->maxLength(100),
-                        TextInput::make('headline_line_three')->maxLength(100),
-                        Textarea::make('description')->maxLength(1000)->rows(3)->columnSpanFull(),
+                        Toggle::make('is_active')->label('إظهار الواجهة')->default(true),
+                        TextInput::make('badge_text')->label('نص الشارة')->maxLength(150),
+                        TextInput::make('headline_line_one')->label('السطر الأول من العنوان')->required()->maxLength(100),
+                        TextInput::make('headline_line_two')->label('السطر الثاني من العنوان')->maxLength(100),
+                        TextInput::make('headline_line_three')->label('السطر الثالث من العنوان')->maxLength(100),
+                        Textarea::make('description')->label('الوصف')->maxLength(1000)->rows(3)->columnSpanFull(),
                     ])->columns(2),
-                Section::make('Buttons')
+                Section::make('الأزرار')
                     ->schema([
-                        TextInput::make('primary_cta_text')->maxLength(60),
-                        self::linkField('primary_cta_url'),
-                        TextInput::make('secondary_cta_text')->maxLength(60),
-                        self::linkField('secondary_cta_url'),
+                        TextInput::make('primary_cta_text')->label('نص الزر الرئيسي')->maxLength(60),
+                        self::linkField('primary_cta_url', 'رابط الزر الرئيسي'),
+                        TextInput::make('secondary_cta_text')->label('نص الزر الثانوي')->maxLength(60),
+                        self::linkField('secondary_cta_url', 'رابط الزر الثانوي'),
                     ])->columns(2),
-                Section::make('Menu search & popular categories')
+                Section::make('بحث القائمة والأقسام الشائعة')
                     ->schema([
-                        Toggle::make('search_enabled')->default(true),
-                        TextInput::make('search_placeholder')->maxLength(150),
-                        TextInput::make('search_button_text')->maxLength(40),
-                        TextInput::make('popular_label')->maxLength(100),
+                        Toggle::make('search_enabled')->label('تفعيل البحث')->default(true),
+                        TextInput::make('search_placeholder')->label('نص حقل البحث')->maxLength(150),
+                        TextInput::make('search_button_text')->label('نص زر البحث')->maxLength(40),
+                        TextInput::make('popular_label')->label('عنوان الأقسام الشائعة')->maxLength(100),
                         Repeater::make('popularCategorySelections')
-                            ->label('Popular categories')
+                            ->label('الأقسام الشائعة')
                             ->relationship()
                             ->orderColumn('sort_order')
                             ->schema([
                                 Select::make('category_id')
-                                    ->label('Category')
+                                    ->label('القسم')
                                     ->options(fn () => Category::query()->active()->ordered()->get()->mapWithKeys(fn (Category $category): array => [$category->id => $category->name]))
                                     ->searchable()->required()->distinct()
                                     ->disableOptionsWhenSelectedInSiblingRepeaterItems(),
                             ])
                             ->maxItems(8)->defaultItems(0)->columnSpanFull()
-                            ->addActionLabel('Add category'),
+                            ->addActionLabel('إضافة قسم'),
                     ])->columns(2),
             ]);
     }
 
-    private static function linkField(string $name): TextInput
+    private static function linkField(string $name, string $label): TextInput
     {
         return TextInput::make($name)
+            ->label($label)
             ->maxLength(255)
             ->rules(['regex:~^(?:https?://[^\s]+|/(?!/)[^\s]*|#[^\s]*)$~i'])
-            ->helperText('Use an https:// link, a site path such as /menu, or an anchor such as #contact.');
+            ->helperText('استخدم رابط https:// أو مساراً داخل الموقع مثل /menu أو مرساة مثل #contact.');
     }
 }

@@ -24,7 +24,13 @@ class LandingSectionResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Landing';
+    protected static string|UnitEnum|null $navigationGroup = 'الصفحة الرئيسية';
+
+    protected static ?string $navigationLabel = 'أقسام الصفحة';
+
+    protected static ?string $modelLabel = 'قسم صفحة';
+
+    protected static ?string $pluralModelLabel = 'أقسام الصفحة';
 
     public static function form(Schema $schema): Schema
     {

@@ -16,23 +16,25 @@ class MediaDefaultsTable
         return $table
             ->columns([
                 TextColumn::make('key')
+                    ->label('المفتاح')
                     ->searchable(),
 
                 ImageColumn::make('preview')
-                    ->label('Preview')
+                    ->label('المعاينة')
                     ->state(fn ($record) => $record->mediaDefaultUrl($record->key))
                     ->square()
                     ->height(48),
 
                 ImageColumn::make('image_path')
-                    ->label('Custom image')
+                    ->label('الصورة المخصصة')
                     ->disk('media')
                     ->visibility('public')
-                    ->placeholder('Bundled placeholder')
+                    ->placeholder('الصورة الافتراضية المدمجة')
                     ->square()
                     ->height(48),
 
                 TextColumn::make('updated_at')
+                    ->label('آخر تحديث')
                     ->dateTime()
                     ->sortable(),
             ])

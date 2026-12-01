@@ -22,13 +22,13 @@ class HeroGalleryImageResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPhoto;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Landing';
+    protected static string|UnitEnum|null $navigationGroup = 'الصفحة الرئيسية';
 
-    protected static ?string $navigationLabel = 'Hero Gallery';
+    protected static ?string $navigationLabel = 'معرض الواجهة';
 
-    protected static ?string $modelLabel = 'Hero gallery image';
+    protected static ?string $modelLabel = 'صورة معرض الواجهة';
 
-    protected static ?string $pluralModelLabel = 'Hero gallery images';
+    protected static ?string $pluralModelLabel = 'صور معرض الواجهة';
 
     public static function form(Schema $schema): Schema
     {

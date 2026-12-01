@@ -14,10 +14,10 @@ class HeroGalleryImageForm
     {
         return $schema
             ->components([
-                Section::make('Gallery image')
+                Section::make('صورة المعرض')
                     ->schema([
                         FileUpload::make('image_path')
-                            ->label('Photo')
+                            ->label('الصورة')
                             ->image()
                             ->disk('media')
                             ->directory('media/hero-gallery')
@@ -26,22 +26,23 @@ class HeroGalleryImageForm
                             ->required()
                             ->columnSpanFull(),
                         TextInput::make('alt_text.ar')
-                            ->label('Image description (Arabic)')
+                            ->label('وصف الصورة (عربي)')
                             ->required()
                             ->maxLength(255),
                         TextInput::make('alt_text.en')
-                            ->label('Image description (English)')
-                            ->required()
+                            ->label('وصف الصورة (إنجليزي)')
                             ->maxLength(255),
                         TextInput::make('link_url')
+                            ->label('الرابط')
                             ->maxLength(255)
                             ->rules(['regex:~^(?:https?://[^\s]+|/(?!/)[^\s]*|#[^\s]*)$~i'])
-                            ->helperText('Use an https:// link, a site path such as /menu, or an anchor such as #contact.'),
+                            ->helperText('استخدم رابط https:// أو مساراً داخل الموقع مثل /menu أو مرساة مثل #contact.'),
                         TextInput::make('sort_order')
+                            ->label('الترتيب')
                             ->numeric()
                             ->default(0),
                         Toggle::make('is_active')
-                            ->label('Visible on website')
+                            ->label('ظاهر في الموقع')
                             ->default(true),
                     ])
                     ->columns(2),

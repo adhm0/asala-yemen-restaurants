@@ -24,7 +24,13 @@ class BranchResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedMap;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Locations';
+    protected static string|UnitEnum|null $navigationGroup = 'الفروع والمواقع';
+
+    protected static ?string $navigationLabel = 'الفروع';
+
+    protected static ?string $modelLabel = 'فرع';
+
+    protected static ?string $pluralModelLabel = 'الفروع';
 
     public static function form(Schema $schema): Schema
     {

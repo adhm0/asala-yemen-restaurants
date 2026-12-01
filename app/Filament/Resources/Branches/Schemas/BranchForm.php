@@ -18,10 +18,10 @@ class BranchForm
     {
         return $schema
             ->components([
-                Section::make('General')
+                Section::make('معلومات عامة')
                     ->schema([
                         Select::make('restaurant_id')
-                            ->label('Restaurant')
+                            ->label('المطعم')
                             ->options(
                                 fn () => Restaurant::query()
                                     ->orderBy('id')
@@ -31,97 +31,109 @@ class BranchForm
                             ->default(fn () => Restaurant::query()->value('id'))
                             ->required(),
                         TextInput::make('name')
+                            ->label('اسم الفرع')
                             ->required()
                             ->maxLength(255),
                         TextInput::make('slug')
+                            ->label('المعرف (Slug)')
                             ->required()
                             ->maxLength(255),
                         TextInput::make('address_text')
+                            ->label('العنوان')
                             ->required(),
                         TextInput::make('city')
+                            ->label('المدينة')
                             ->required(),
                         TextInput::make('latitude')
+                            ->label('خط العرض')
                             ->numeric()
                             ->required()
                             ->step('any'),
                         TextInput::make('longitude')
+                            ->label('خط الطول')
                             ->numeric()
                             ->required()
                             ->step('any'),
                         TextInput::make('google_maps_url')
+                            ->label('رابط خرائط جوجل')
                             ->url()
                             ->columnSpanFull(),
                         Toggle::make('is_main')
-                            ->label('Main branch')
-                            ->helperText('Setting this on will unset the main flag on all other branches.'),
+                            ->label('الفرع الرئيسي')
+                            ->helperText('تفعيل هذا الخيار سيلغي صفة الرئيسي عن باقي الفروع.'),
                         Toggle::make('is_active')
+                            ->label('نشط')
                             ->default(true),
                         TextInput::make('sort_order')
+                            ->label('الترتيب')
                             ->numeric()
                             ->default(0),
                     ])
                     ->columns(2),
 
-                Section::make('Contact phones')
+                Section::make('أرقام التواصل')
                     ->schema([
                         Repeater::make('phones')
                             ->relationship('phones')
-                            ->label('Phone numbers')
+                            ->label('أرقام الهاتف')
                             ->schema([
                                 TextInput::make('phone_number')
-                                    ->label('Phone number')
+                                    ->label('رقم الهاتف')
                                     ->required()
                                     ->maxLength(30),
                                 Select::make('type')
+                                    ->label('النوع')
                                     ->options(BranchPhoneType::class)
                                     ->default(BranchPhoneType::Mobile),
                                 Toggle::make('is_primary')
-                                    ->label('Primary'),
+                                    ->label('رئيسي'),
                                 TextInput::make('sort_order')
+                                    ->label('الترتيب')
                                     ->numeric()
                                     ->default(0),
                             ])
                             ->columns(4)
                             ->defaultItems(0)
-                            ->addActionLabel('Add phone'),
+                            ->addActionLabel('إضافة رقم'),
                     ]),
 
-                Section::make('Working hours')
+                Section::make('ساعات العمل')
                     ->schema([
                         Repeater::make('workingHours')
                             ->relationship('workingHours')
-                            ->label('Shifts')
+                            ->label('الفترات')
                             ->schema([
                                 Select::make('day_of_week')
+                                    ->label('اليوم')
                                     ->options([
-                                        0 => 'Sunday',
-                                        1 => 'Monday',
-                                        2 => 'Tuesday',
-                                        3 => 'Wednesday',
-                                        4 => 'Thursday',
-                                        5 => 'Friday',
-                                        6 => 'Saturday',
+                                        0 => 'الأحد',
+                                        1 => 'الإثنين',
+                                        2 => 'الثلاثاء',
+                                        3 => 'الأربعاء',
+                                        4 => 'الخميس',
+                                        5 => 'الجمعة',
+                                        6 => 'السبت',
                                     ])
                                     ->required(),
                                 TextInput::make('shift_number')
-                                    ->label('Shift')
+                                    ->label('رقم الفترة')
                                     ->numeric()
                                     ->minValue(1)
                                     ->default(1)
                                     ->required(),
                                 TimePicker::make('opening_time')
-                                    ->label('Opens')
+                                    ->label('وقت الفتح')
                                     ->seconds(false),
                                 TimePicker::make('closing_time')
-                                    ->label('Closes')
+                                    ->label('وقت الإغلاق')
                                     ->seconds(false)
-                                    ->helperText('Earlier than opening means it crosses midnight.'),
+                                    ->helperText('إذا كان قبل وقت الفتح فهذا يعني أن الدوام يمتد بعد منتصف الليل.'),
                                 Toggle::make('is_closed')
-                                    ->label('Closed all day'),
+                                    ->label('مغلق طوال اليوم'),
                             ])
                             ->columns(3)
                             ->defaultItems(0)
-                            ->addActionLabel('Add shift')
+                            ->addActionLabel('إضافة فترة')
                             ->collapsible(),
                     ]),
             ]);

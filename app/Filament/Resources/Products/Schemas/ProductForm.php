@@ -21,16 +21,18 @@ class ProductForm
     {
         return $schema
             ->components([
-                Section::make('General')
+                Section::make('معلومات عامة')
                     ->schema([
                         TextInput::make('name')
+                            ->label('اسم الطبق')
                             ->required()
                             ->maxLength(255),
                         TextInput::make('slug')
+                            ->label('المعرف (Slug)')
                             ->required()
                             ->maxLength(255),
                         Select::make('category_id')
-                            ->label('Category')
+                            ->label('القسم')
                             ->options(
                                 fn () => Category::query()
                                     ->active()
@@ -42,75 +44,86 @@ class ProductForm
                             ->preload()
                             ->required(),
                         Textarea::make('description')
+                            ->label('الوصف')
                             ->rows(4)
                             ->columnSpanFull(),
                     ])
                     ->columns(2),
 
-                Section::make('Pricing')
+                Section::make('التسعير')
                     ->schema([
                         TextInput::make('price')
+                            ->label('السعر')
                             ->numeric()
                             ->required()
                             ->minValue(0)
                             ->step(0.01),
                         TextInput::make('offer_price')
+                            ->label('سعر العرض')
                             ->numeric()
                             ->minValue(0)
                             ->step(0.01)
                             ->lt('price')
-                            ->helperText('Must be less than the regular price. Leave empty for no discount.'),
+                            ->helperText('يجب أن يكون أقل من السعر الأساسي. اتركه فارغاً إذا لم يوجد خصم.'),
                     ])
                     ->columns(2),
 
-                Section::make('Details')
+                Section::make('التفاصيل')
                     ->schema([
                         TextInput::make('calories')
+                            ->label('السعرات الحرارية')
                             ->numeric()
                             ->minValue(0),
                         TextInput::make('preparation_time_minutes')
-                            ->label('Preparation time (minutes)')
+                            ->label('وقت التحضير (بالدقائق)')
                             ->numeric()
                             ->minValue(0),
                         TextInput::make('sort_order')
+                            ->label('الترتيب')
                             ->numeric()
                             ->default(0),
-                        Toggle::make('is_spicy'),
-                        Toggle::make('is_vegetarian'),
-                        Toggle::make('is_featured'),
+                        Toggle::make('is_spicy')
+                            ->label('حار'),
+                        Toggle::make('is_vegetarian')
+                            ->label('نباتي'),
+                        Toggle::make('is_featured')
+                            ->label('طبق مميز'),
                         Toggle::make('is_available')
+                            ->label('متاح')
                             ->default(true),
                     ])
                     ->columns(2),
 
-                Section::make('Media')
+                Section::make('الصور')
                     ->schema([
                         Repeater::make('images')
                             ->relationship('images')
-                            ->label('Product images')
+                            ->label('صور الطبق')
                             ->schema([
                                 FileUpload::make('image_path')
-                                    ->label('Image')
+                                    ->label('الصورة')
                                     ->image()
                                     ->disk('media')
                                     ->directory('media/products')
                                     ->imageEditor()
                                     ->required(),
                                 Toggle::make('is_primary')
-                                    ->label('Primary'),
+                                    ->label('صورة رئيسية'),
                                 TextInput::make('sort_order')
+                                    ->label('الترتيب')
                                     ->numeric()
                                     ->default(0),
                             ])
                             ->columns(3)
                             ->collapsible()
                             ->defaultItems(0)
-                            ->addActionLabel('Add image'),
+                            ->addActionLabel('إضافة صورة'),
                     ]),
 
-                Section::make('Allergens')
+                Section::make('مسببات الحساسية')
                     ->schema([
                         CheckboxList::make('allergens')
+                            ->label('مسببات الحساسية')
                             ->relationship('allergens')
                             ->options(
                                 fn () => Allergen::query()
@@ -121,14 +134,14 @@ class ProductForm
                             ->columns(3),
                     ]),
 
-                Section::make('Branch availability & pricing')
+                Section::make('التوفر والأسعار حسب الفرع')
                     ->schema([
                         Repeater::make('branchOverrides')
                             ->relationship('branchOverrides')
-                            ->label('Branch overrides')
+                            ->label('تخصيص الفروع')
                             ->schema([
                                 Select::make('branch_id')
-                                    ->label('Branch')
+                                    ->label('الفرع')
                                     ->options(
                                         fn () => Branch::query()
                                             ->active()
@@ -140,29 +153,32 @@ class ProductForm
                                     ->preload()
                                     ->required(),
                                 TextInput::make('price_override')
-                                    ->label('Price override')
+                                    ->label('سعر مخصص')
                                     ->numeric()
                                     ->minValue(0)
                                     ->step(0.01),
                                 TextInput::make('offer_price_override')
-                                    ->label('Offer price override')
+                                    ->label('سعر عرض مخصص')
                                     ->numeric()
                                     ->minValue(0)
                                     ->step(0.01),
                                 Toggle::make('is_available')
+                                    ->label('متاح')
                                     ->default(true),
                             ])
                             ->columns(2)
                             ->collapsible()
                             ->defaultItems(0)
-                            ->addActionLabel('Add branch override'),
+                            ->addActionLabel('إضافة تخصيص فرع'),
                     ]),
 
-                Section::make('SEO')
+                Section::make('تحسين محركات البحث (SEO)')
                     ->schema([
                         TextInput::make('meta_title')
+                            ->label('عنوان الصفحة')
                             ->maxLength(255),
                         TextInput::make('meta_description')
+                            ->label('وصف الصفحة')
                             ->maxLength(255),
                     ])
                     ->columns(2)

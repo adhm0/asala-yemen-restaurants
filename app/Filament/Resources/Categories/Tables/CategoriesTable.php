@@ -21,30 +21,33 @@ class CategoriesTable
         return $table
             ->columns([
                 ImageColumn::make('image_url')
-                    ->label('Image')
+                    ->label('الصورة')
                     ->square()
                     ->height(48),
 
                 TextColumn::make('name')
+                    ->label('الاسم')
                     ->searchable(),
 
                 TextColumn::make('parent.name')
-                    ->label('Parent')
+                    ->label('القسم الأب')
                     ->placeholder('—'),
 
                 TextColumn::make('products_count')
-                    ->label('Products')
+                    ->label('الأطباق')
                     ->counts('products')
                     ->sortable(),
 
-                ToggleColumn::make('is_active'),
+                ToggleColumn::make('is_active')
+                    ->label('نشط'),
 
                 TextColumn::make('sort_order')
+                    ->label('الترتيب')
                     ->sortable(),
             ])
             ->filters([
                 TernaryFilter::make('is_active')
-                    ->label('Active'),
+                    ->label('نشط'),
                 TrashedFilter::make(),
             ])
             ->recordActions([

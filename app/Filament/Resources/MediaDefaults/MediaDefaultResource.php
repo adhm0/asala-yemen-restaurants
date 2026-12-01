@@ -19,15 +19,15 @@ class MediaDefaultResource extends Resource
 {
     protected static ?string $model = MediaDefault::class;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Settings';
+    protected static string|UnitEnum|null $navigationGroup = 'الإعدادات';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPhoto;
 
-    protected static ?string $navigationLabel = 'Default Images';
+    protected static ?string $navigationLabel = 'الصور الافتراضية';
 
-    protected static ?string $modelLabel = 'Default Image';
+    protected static ?string $modelLabel = 'صورة افتراضية';
 
-    protected static ?string $pluralModelLabel = 'Default Images';
+    protected static ?string $pluralModelLabel = 'الصور الافتراضية';
 
     public static function form(Schema $schema): Schema
     {

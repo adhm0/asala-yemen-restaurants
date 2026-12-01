@@ -13,26 +13,28 @@ class RestaurantForm
     {
         return $schema
             ->components([
-                Section::make('Branding')
+                Section::make('الهوية البصرية')
                     ->schema([
                         TextInput::make('name')
+                            ->label('اسم المطعم')
                             ->required()
                             ->maxLength(255),
                         TextInput::make('description')
+                            ->label('الوصف')
                             ->columnSpanFull(),
                         FileUpload::make('logo_path')
-                            ->label('Logo')
+                            ->label('الشعار')
                             ->image()
                             ->disk('media')
                             ->directory('media/brand')
                             ->imageEditor(),
                         FileUpload::make('favicon_path')
-                            ->label('Favicon')
+                            ->label('أيقونة المتصفح (Favicon)')
                             ->image()
                             ->disk('media')
                             ->directory('media/brand'),
                         FileUpload::make('og_image_path')
-                            ->label('Open Graph image')
+                            ->label('صورة المشاركة (Open Graph)')
                             ->image()
                             ->disk('media')
                             ->directory('media/brand')
@@ -40,20 +42,22 @@ class RestaurantForm
                     ])
                     ->columns(2),
 
-                Section::make('Currency')
+                Section::make('العملة')
                     ->schema([
                         TextInput::make('default_currency')
-                            ->label('Default currency (ISO 4217)')
+                            ->label('العملة الافتراضية (ISO 4217)')
                             ->required()
                             ->maxLength(3)
                             ->default('SAR'),
                     ]),
 
-                Section::make('SEO')
+                Section::make('تحسين محركات البحث (SEO)')
                     ->schema([
                         TextInput::make('meta_title')
+                            ->label('عنوان الصفحة')
                             ->maxLength(255),
                         TextInput::make('meta_description')
+                            ->label('وصف الصفحة')
                             ->maxLength(255),
                     ])
                     ->columns(2)

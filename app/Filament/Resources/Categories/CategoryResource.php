@@ -24,7 +24,13 @@ class CategoryResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Menu';
+    protected static string|UnitEnum|null $navigationGroup = 'القائمة';
+
+    protected static ?string $navigationLabel = 'الأقسام';
+
+    protected static ?string $modelLabel = 'قسم';
+
+    protected static ?string $pluralModelLabel = 'الأقسام';
 
     public static function form(Schema $schema): Schema
     {

@@ -16,25 +16,28 @@ class ContactMessagesTable
         return $table
             ->columns([
                 IconColumn::make('is_read')
-                    ->label('')
+                    ->label('مقروءة')
                     ->boolean()
                     ->trueIcon('heroicon-o-check-circle')
                     ->falseIcon('heroicon-o-envelope'),
 
                 TextColumn::make('name')
+                    ->label('الاسم')
                     ->searchable()
                     ->sortable(),
 
                 TextColumn::make('email')
+                    ->label('البريد الإلكتروني')
                     ->searchable(),
 
                 TextColumn::make('subject')
+                    ->label('الموضوع')
                     ->searchable()
                     ->limit(40)
                     ->placeholder('—'),
 
                 TextColumn::make('created_at')
-                    ->label('Received')
+                    ->label('تاريخ الاستلام')
                     ->dateTime()
                     ->sortable(),
             ])

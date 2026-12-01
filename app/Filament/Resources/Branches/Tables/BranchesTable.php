@@ -21,29 +21,33 @@ class BranchesTable
         return $table
             ->columns([
                 TextColumn::make('name')
+                    ->label('الاسم')
                     ->searchable(),
 
                 TextColumn::make('city')
+                    ->label('المدينة')
                     ->searchable(),
 
                 TextColumn::make('phones_count')
-                    ->label('Phones')
+                    ->label('أرقام الهاتف')
                     ->counts('phones'),
 
                 IconColumn::make('is_main')
-                    ->label('Main')
+                    ->label('رئيسي')
                     ->boolean(),
 
-                ToggleColumn::make('is_active'),
+                ToggleColumn::make('is_active')
+                    ->label('نشط'),
 
                 TextColumn::make('sort_order')
+                    ->label('الترتيب')
                     ->sortable(),
             ])
             ->filters([
                 TernaryFilter::make('is_main')
-                    ->label('Main branch'),
+                    ->label('الفرع الرئيسي'),
                 TernaryFilter::make('is_active')
-                    ->label('Active'),
+                    ->label('نشط'),
                 TrashedFilter::make(),
             ])
             ->recordActions([

@@ -16,37 +16,42 @@ class HeroSlideForm
     {
         return $schema
             ->components([
-                Section::make('Content')
+                Section::make('المحتوى')
                     ->schema([
                         TextInput::make('title')
+                            ->label('العنوان')
                             ->required()
                             ->maxLength(255),
                         TextInput::make('subtitle')
+                            ->label('العنوان الفرعي')
                             ->maxLength(255),
                         Select::make('media_type')
+                            ->label('نوع الوسائط')
                             ->options(MediaType::class)
                             ->default(MediaType::Image)
                             ->required(),
                         FileUpload::make('media_path')
-                            ->label('Media (image or video)')
+                            ->label('الوسائط (صورة أو فيديو)')
                             ->disk('media')
                             ->directory('media/hero')
                             ->imageEditor()
                             ->required(),
                         FileUpload::make('poster_path')
-                            ->label('Poster (for videos)')
+                            ->label('صورة الغلاف (للفيديو)')
                             ->image()
                             ->disk('media')
                             ->directory('media/hero')
-                            ->helperText('Fallback preview shown while a video loads.'),
+                            ->helperText('صورة بديلة تظهر أثناء تحميل الفيديو.'),
                         TextInput::make('cta_text')
-                            ->label('Button label'),
+                            ->label('نص الزر'),
                         TextInput::make('cta_url')
-                            ->label('Button link'),
+                            ->label('رابط الزر'),
                         TextInput::make('sort_order')
+                            ->label('الترتيب')
                             ->numeric()
                             ->default(0),
                         Toggle::make('is_active')
+                            ->label('نشط')
                             ->default(true),
                     ])
                     ->columns(2),

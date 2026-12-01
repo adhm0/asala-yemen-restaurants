@@ -20,7 +20,11 @@ class RestaurantResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBuildingOffice2;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Settings';
+    protected static string|UnitEnum|null $navigationGroup = 'الإعدادات';
+
+    protected static ?string $navigationLabel = 'بيانات المطعم';
+
+    protected static ?string $modelLabel = 'المطعم';
 
     protected static ?string $recordTitleAttribute = 'name';
 

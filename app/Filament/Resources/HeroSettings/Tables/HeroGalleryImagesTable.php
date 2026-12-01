@@ -20,28 +20,28 @@ class HeroGalleryImagesTable
         return $table
             ->columns([
                 ImageColumn::make('image_url')
-                    ->label('Photo')
+                    ->label('الصورة')
                     ->square()
                     ->height(64),
                 TextColumn::make('alt_text')
-                    ->label('Image description')
+                    ->label('وصف الصورة')
                     ->formatStateUsing(fn (array|string|null $state): string => is_array($state)
                         ? ($state[app()->getLocale()] ?? $state['ar'] ?? $state['en'] ?? '')
                         : (string) $state),
                 TextColumn::make('sort_order')
-                    ->label('Order')
+                    ->label('الترتيب')
                     ->sortable(),
                 ToggleColumn::make('is_active')
-                    ->label('Visible'),
+                    ->label('ظاهر'),
             ])
             ->headerActions([
                 Action::make('create')
-                    ->label('Add gallery image')
+                    ->label('إضافة صورة للمعرض')
                     ->url(fn (): string => HeroGalleryImageResource::getUrl('create')),
             ])
             ->recordActions([
                 EditAction::make()
-                    ->modalHeading('Edit hero gallery image'),
+                    ->modalHeading('تعديل صورة معرض الواجهة'),
                 DeleteAction::make()
                     ->requiresConfirmation(),
             ])

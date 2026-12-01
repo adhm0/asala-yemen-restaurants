@@ -14,6 +14,7 @@ class MediaDefaultForm
         return $schema
             ->components([
                 Select::make('key')
+                    ->label('المفتاح')
                     ->options(fn () => collect(MediaDefault::KEYS)->mapWithKeys(
                         fn (string $file, string $key) => [$key => ucfirst(str_replace('_', ' ', $key))],
                     ))
@@ -22,12 +23,12 @@ class MediaDefaultForm
                     ->default('product'),
 
                 FileUpload::make('image_path')
-                    ->label('Custom default image')
+                    ->label('الصورة الافتراضية المخصصة')
                     ->image()
                     ->disk('media')
                     ->directory('media/defaults')
                     ->imageEditor()
-                    ->helperText('Leave empty to use the bundled placeholder.'),
+                    ->helperText('اتركه فارغاً لاستخدام الصورة الافتراضية المدمجة.'),
             ]);
     }
 }

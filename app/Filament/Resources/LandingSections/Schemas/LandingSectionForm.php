@@ -15,26 +15,28 @@ class LandingSectionForm
     {
         return $schema
             ->components([
-                Section::make('General')
+                Section::make('معلومات عامة')
                     ->schema([
                         TextInput::make('section_key')
-                            ->label('Section key')
+                            ->label('مفتاح القسم')
                             ->required()
                             ->maxLength(100)
-                            ->helperText('Unique code key, e.g. about_us, chef_note.'),
+                            ->helperText('مفتاح برمجي فريد مثل: about_us أو chef_note.'),
                         TextInput::make('title')
+                            ->label('العنوان')
                             ->required()
                             ->maxLength(255),
                         MarkdownEditor::make('content')
-                            ->label('Body (markdown)')
+                            ->label('المحتوى (Markdown)')
                             ->columnSpanFull(),
                         FileUpload::make('image_path')
-                            ->label('Image')
+                            ->label('الصورة')
                             ->image()
                             ->disk('media')
                             ->directory('media/sections')
                             ->imageEditor(),
                         Toggle::make('is_active')
+                            ->label('نشط')
                             ->default(true),
                     ])
                     ->columns(2),

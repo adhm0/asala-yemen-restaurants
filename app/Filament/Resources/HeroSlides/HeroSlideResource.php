@@ -24,7 +24,13 @@ class HeroSlideResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPhoto;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Landing';
+    protected static string|UnitEnum|null $navigationGroup = 'الصفحة الرئيسية';
+
+    protected static ?string $navigationLabel = 'شرائح العرض';
+
+    protected static ?string $modelLabel = 'شريحة عرض';
+
+    protected static ?string $pluralModelLabel = 'شرائح العرض';
 
     public static function form(Schema $schema): Schema
     {

@@ -16,16 +16,18 @@ class CategoryForm
     {
         return $schema
             ->components([
-                Section::make('General')
+                Section::make('معلومات عامة')
                     ->schema([
                         TextInput::make('name')
+                            ->label('الاسم')
                             ->required()
                             ->maxLength(255),
                         TextInput::make('slug')
+                            ->label('المعرف (Slug)')
                             ->required()
                             ->maxLength(255),
                         Select::make('parent_id')
-                            ->label('Parent category')
+                            ->label('القسم الأب')
                             ->options(
                                 fn () => Category::query()
                                     ->active()
@@ -35,26 +37,30 @@ class CategoryForm
                             )
                             ->searchable()
                             ->preload()
-                            ->helperText('Leave empty for a top-level category.'),
+                            ->helperText('اتركه فارغاً ليكون قسماً رئيسياً.'),
                         FileUpload::make('image_path')
-                            ->label('Image')
+                            ->label('الصورة')
                             ->image()
                             ->disk('media')
                             ->directory('media/categories')
                             ->imageEditor(),
                         Toggle::make('is_active')
+                            ->label('نشط')
                             ->default(true),
                         TextInput::make('sort_order')
+                            ->label('الترتيب')
                             ->numeric()
                             ->default(0),
                     ])
                     ->columns(2),
 
-                Section::make('SEO')
+                Section::make('تحسين محركات البحث (SEO)')
                     ->schema([
                         TextInput::make('meta_title')
+                            ->label('عنوان الصفحة')
                             ->maxLength(255),
                         TextInput::make('meta_description')
+                            ->label('وصف الصفحة')
                             ->maxLength(255),
                     ])
                     ->columns(2)

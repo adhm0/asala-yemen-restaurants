@@ -16,7 +16,7 @@ class SocialLinkForm
         return $schema
             ->components([
                 Select::make('restaurant_id')
-                    ->label('Restaurant')
+                    ->label('المطعم')
                     ->options(
                         fn () => Restaurant::query()
                             ->orderBy('id')
@@ -26,15 +26,19 @@ class SocialLinkForm
                     ->default(fn () => Restaurant::query()->value('id'))
                     ->required(),
                 Select::make('platform')
+                    ->label('المنصة')
                     ->options(SocialPlatform::class)
                     ->required(),
                 TextInput::make('url')
+                    ->label('الرابط')
                     ->url()
                     ->required(),
                 TextInput::make('sort_order')
+                    ->label('الترتيب')
                     ->numeric()
                     ->default(0),
                 Toggle::make('is_active')
+                    ->label('نشط')
                     ->default(true),
             ]);
     }

@@ -16,15 +16,16 @@ class AllergensTable
         return $table
             ->columns([
                 ImageColumn::make('icon_url')
-                    ->label('Icon')
+                    ->label('الأيقونة')
                     ->square()
                     ->height(32),
 
                 TextColumn::make('name')
+                    ->label('الاسم')
                     ->searchable(),
 
                 TextColumn::make('products_count')
-                    ->label('Products')
+                    ->label('الأطباق')
                     ->counts('products'),
             ])
             ->filters([
